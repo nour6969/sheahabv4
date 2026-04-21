@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-space-dark: #07090F;
+  --color-space-base: #0B0E14;
+  --color-space-light: #151A24;
+  
+  --color-neon-cyan: #00F0FF;
+  --color-neon-blue: #0057FF;
+  --color-neon-purple: #B200FF;
+
+  --animate-typing: typing 3s steps(40, end);
+  --animate-blink: blink 1s step-end infinite;
+}
+
+@layer base {
+  body {
+    cursor: none;
+    background: radial-gradient(circle at 50% 50%, #161B22 0%, #0B0E14 100%);
+    color: #FFFFFF;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    overflow-x: hidden;
+  }
+  
+  /* Make sure inputs show cursor or override to none as well */
+  a, button, input, textarea {
+    cursor: none;
+  }
+}
+
+@layer utilities {
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.7), 0 0 20px rgba(0, 240, 255, 0.5);
+  }
+  .text-glow-blue {
+    text-shadow: 0 0 10px rgba(0, 87, 255, 0.7), 0 0 20px rgba(0, 87, 255, 0.5);
+  }
+  .bg-glow-cyan {
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4), inset 0 0 10px rgba(0, 240, 255, 0.2);
+  }
+  
+  .glass-panel {
+    @apply bg-[#151A24]/40 backdrop-blur-md border border-white/10;
+  }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  from, to { border-color: transparent }
+  50% { border-color: white; }
+}
